@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-pedidos-8080
+  labels:
+    app: ms-pedidos
+    version: v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-pedidos
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: ms-pedidos
+        version: v1
+    spec:
+      containers:
+      - name: ms-pedidos
+        image: aixa949/ms-pedidos:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        env:
+        - name: SERVER_PORT
+          value: "8080"
+        - name: PRODUCTOS_SERVICE_URL
+          value: "http://ms-productos-svc-v1:8081"
+        resources: {}

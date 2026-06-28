@@ -1,0 +1,30 @@
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  application:
+    name: ms-pedidos
+
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:ep-cool-block-a48xed48-pooler.us-east-1.aws.neon.tech}:${DB_PORT:5432}/${DB_NAME:ms_pedidos}?sslMode=${DB_SSL_MODE:require}
+    username: ${DB_USER:neondb_owner}
+    password: ${DB_PASSWORD:npg_QpL0fZO9ztHN}
+
+servicios:
+  productos-url: ${PRODUCTOS_SERVICE_URL:http://localhost:8081}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  health:
+    readinessstate:
+      enabled: true
+    livenessstate:
+      enabled: true

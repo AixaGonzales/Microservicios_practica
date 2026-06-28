@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-productos-8081
+  labels:
+    app: ms-productos
+    version: v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-productos
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: ms-productos
+        version: v1
+    spec:
+      containers:
+      - name: ms-productos
+        image: aixa949/ms-productos:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8081
+        env:
+        - name: SERVER_PORT
+          value: "8081"
+        resources: {}
